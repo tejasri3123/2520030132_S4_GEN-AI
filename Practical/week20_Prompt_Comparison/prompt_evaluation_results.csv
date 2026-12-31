@@ -1,0 +1,883 @@
+Technique,Question ID,Question,Expected Answer,Generated Answer,Keyword Score (%)
+Zero-shot,Q001,What is tokenization in large language models?,Tokenization is the process of splitting input text into smaller units called tokens.,"Tokenization is the process of breaking down raw text into smaller pieces, called **tokens** (which can be words, parts of words, or characters), so that a large language model can process and understand the input.",66.67
+Few-shot,Q001,What is tokenization in large language models?,Tokenization is the process of splitting input text into smaller units called tokens.,"Answer: Tokenization in large language models is the process of breaking down text into smaller units, such as words or subwords, so the model can process it.",33.33
+Role prompting,Q001,What is tokenization in large language models?,Tokenization is the process of splitting input text into smaller units called tokens.,"**Tokenization** is the foundational preprocessing step in Large Language Models (LLMs) where raw text is converted into smaller, manageable pieces called **tokens**. 
+
+Because neural networks and LLMs cannot process raw characters or words directly, they operate exclusively on numbers. Tokenization bridges human language and machine computation by translating text into numerical representations.
+
+---
+
+### How It Works: The Pipeline
+1. **Raw Text:** A sentence like *""Generative AI is fast.""* is input into the model.
+2. **Tokenization:** The text is split into tokens (which can be words, parts of words, or punctuation marks).
+3. **Numerical Indexing:** Each token is mapped to a unique integer ID from the model’s **vocabulary** (a predefined list of all tokens the model understands).
+4. **Embedding:** These IDs are then converted into dense vector representations (embeddings) that capture semantic meaning before entering the neural network.
+
+---
+
+### Subword Tokenization (The Modern Standard)
+Early models used **word-level tokenization** (splitting by spaces), which caused massive vocabularies and struggled with unknown words (the ""Out-of-Vocabulary"" problem). Modern LLMs use **subword tokenization** algorithms, primarily **Byte-Pair Encoding (BPE)** or **WordPiece**.
+
+* **How Subword Tokenization Works:** Frequently used words remain whole (e.g., ""fast""), while rare words, complex terms, or foreign words are broken down into smaller subword units or even individual characters (e.g., ""tokenization"" might become `token`, `##ization`).
+* **Why it matters:** It allows the model to handle typos, slang, and novel words it has never seen before by combining known subword units, while keeping the total vocabulary size compact (typically 32,000 to 250,000 tokens).
+
+---
+
+### Key Technical Terms
+
+* **Token:** The fundamental unit of text processed by an LLM. A token is roughly equivalent to 0.75 words in English, or about 4 characters.
+* **Vocabulary:** The fixed dictionary of all unique tokens a specific LLM was trained to recognize. Everything the model outputs or reads must be constructed from this list.
+* **Context Window:** The maximum number of tokens an LLM can process in a single prompt and response. If an LLM has a 4,000-token limit, it can only read/write roughly 3,000 words at a time.
+* **Byte-Pair Encoding (BPE):** A common tokenization algorithm that iteratively merges the most frequently occurring pairs of bytes or characters in a training corpus.",100.0
+Zero-shot,Q002,What is a token?,"A token is a unit of text such as a word, subword, character or punctuation mark processed by a language model.","A **token** is the basic unit of text that a Large Language Model (LLM) reads and writes. It can be a word, part of a word (like a syllable), or a single character (like punctuation). 
+
+On average, 1 token is equivalent to about 4 characters or 0.75 words in English.",75.0
+Few-shot,Q002,What is a token?,"A token is a unit of text such as a word, subword, character or punctuation mark processed by a language model.","Answer: A token is a basic unit of text, such as a word or part of a word, used by language models to process information.",75.0
+Role prompting,Q002,What is a token?,"A token is a unit of text such as a word, subword, character or punctuation mark processed by a language model.","In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), a **token** is the fundamental unit of text that an AI model reads, processes, and generates. 
+
+Rather than processing raw text character-by-character or whole words at a time, an LLM breaks text down into these smaller chunks. A token can be as short as one character or as long as one word, and it can even be a sub-word, a prefix, or a suffix.
+
+### Technical Explanation & Context
+
+To handle human language effectively, algorithms convert text into numerical representations. The lifecycle of a token involves three key concepts:
+
+1. **Tokenization:** The process of breaking a raw string of text into tokens using a specific algorithm (such as Byte-Pair Encoding or WordPiece). 
+   * *Example:* The word `""unbreakable""` might be tokenized into three sub-word tokens: `[""un"", ""break"", ""able""]`. This sub-word approach allows the model to understand the meaning of prefixes and suffixes and prevents the vocabulary size from becoming infinitely large.
+2. **Vocabulary:** The finite, predefined set of all unique tokens that a specific model knows and can process. Modern LLMs typically have vocabularies ranging from 32,000 to over 250,000 tokens.
+3. **Token IDs:** Once text is tokenized, each token is mapped to a unique integer ID from the model's vocabulary. These IDs are then converted into **embeddings** (dense vector representations) so the neural network can perform mathematical computations.
+
+### Why Tokens Matter
+* **Context Window Limits:** LLMs have strict limits on how much data they can process at once (e.g., a 128k context window). This limit is measured in *tokens*, not words or characters.
+* **Pricing & Performance:** API usage for commercial models (like OpenAI’s GPT-4 or Anthropic’s Claude) is billed per token (usually per 1,000 or 1 million tokens). 
+
+*Rule of Thumb:* In English, 1 token is roughly equivalent to 4 characters, or 0.75 words. Therefore, 100 tokens are about 75 words.",75.0
+Zero-shot,Q003,What is Byte Pair Encoding?,Byte Pair Encoding is a subword tokenization algorithm that repeatedly merges frequent adjacent symbol pairs.,"**Byte Pair Encoding (BPE)** is a data compression and tokenization algorithm. 
+
+It works iteratively by finding the most frequently occurring pair of consecutive bytes (or characters) in a text and replacing them with a single, unused byte. In Natural Language Processing (NLP), BPE is widely used as a subword tokenization technique to handle rare words and a fixed vocabulary efficiently.",50.0
+Few-shot,Q003,What is Byte Pair Encoding?,Byte Pair Encoding is a subword tokenization algorithm that repeatedly merges frequent adjacent symbol pairs.,"Answer: Byte Pair Encoding is a data compression and tokenization algorithm that iteratively replaces the most frequent pairs of bytes or characters in a text with a single, unused byte or token.",50.0
+Role prompting,Q003,What is Byte Pair Encoding?,Byte Pair Encoding is a subword tokenization algorithm that repeatedly merges frequent adjacent symbol pairs.,"### What is Byte Pair Encoding (BPE)?
+
+**Byte Pair Encoding (BPE)** is a subword tokenization algorithm widely used in modern Large Language Models (LLMs) like GPT-4, LLaMA, and RoBERTa. 
+
+Originally developed as a data compression technique, BPE was adapted for Natural Language Processing (NLP) to bridge the gap between word-level and character-level tokenization. It allows models to efficiently handle a vast vocabulary—including rare, misspelled, or out-of-vocabulary (OOV) words—without requiring an impractically large memory footprint.
+
+---
+
+### How BPE Works
+
+The BPE algorithm operates through an iterative, bottom-up merging process. It constructs a vocabulary of subword units from a training corpus using the following steps:
+
+1. **Initialization:** 
+   The training text is split into individual characters (or raw bytes), and a special end-of-word symbol (e.g., `</w>`) is appended to each word. The initial vocabulary consists solely of these individual characters/bytes (the base vocabulary).
+
+2. **Frequency Counting:** 
+   The algorithm scans the entire corpus to count the frequency of all adjacent pairs of symbols (e.g., how often the letter 'e' is immediately followed by 's').
+
+3. **Iterative Merging:** 
+   The most frequent symbol pair (e.g., `('e', 's')`) is merged into a *new single symbol* (e.g., `""es""`), and this new symbol is added to the vocabulary.
+
+4. **Repetition:** 
+   Steps 2 and 3 are repeated iteratively for a pre-defined number of merge operations or until a target vocabulary size is reached.
+
+#### Example:
+* **Start:** `l o w </w>`, `l o w e r </w>`, `n e w e s t </w>`
+* **Most frequent pair:** `e` followed by `s` (`es`)
+* **After merge:** `l o w </w>`, `l o w e r </w>`, `n e w **es** t </w>`
+* **Next merge (example):** `n e` $\rightarrow$ `ne`
+* **Resulting vocabulary:** Over multiple iterations, frequent words remain intact (e.g., `low`), while rare words are broken down into smaller subword components (e.g., `un-break-able` $\rightarrow$ `un`, `break`, `able`).
+
+---
+
+### Why BPE is Crucial for LLMs
+
+* **Handling Out-of-Vocabulary (OOV) Words:** Traditional word-level tokenization fails when encountering a word not seen during training, mapping it to a generic `<UNK>` (unknown) token, which destroys semantic meaning. BPE guarantees that *any* unknown word can be broken down into individual characters or bytes, ensuring the model can always process the input.
+* **Vocabulary Size vs. Sequence Length Trade-off:** 
+  * *Character-level tokenization* yields a tiny vocabulary but results in very long sequences, overwhelming the model's context window and attention mechanism.
+  * *Word-level tokenization* yields short sequences but requires a massive, unmanageable vocabulary to cover every language variation.
+  * *BPE* strikes an optimal balance, keeping the vocabulary size manageable (e.g., 32k to 128k tokens) while keeping sequence lengths reasonably short.",75.0
+Zero-shot,Q004,What is WordPiece tokenization?,WordPiece is a subword tokenization algorithm that builds a vocabulary of frequently useful word pieces.,"**WordPiece** is a subword tokenization algorithm used in natural language processing (NLP) models like BERT. It breaks words down into smaller, frequently used subword units (or characters). This allows the model to handle out-of-vocabulary words by representing them as combinations of known subwords, reducing the vocabulary size while retaining semantic meaning.",75.0
+Few-shot,Q004,What is WordPiece tokenization?,WordPiece is a subword tokenization algorithm that builds a vocabulary of frequently useful word pieces.,Answer: WordPiece tokenization is a subword tokenization algorithm that splits words into smaller pieces based on frequency to handle rare words and a large vocabulary.,100.0
+Role prompting,Q004,What is WordPiece tokenization?,WordPiece is a subword tokenization algorithm that builds a vocabulary of frequently useful word pieces.,"**WordPiece** is a subword tokenization algorithm primarily used in Natural Language Processing (NLP) for Large Language Models (LLMs) like BERT, DistilBERT, and Electra. 
+
+It addresses the limitations of both word-level tokenization (which suffers from a massive vocabulary and out-of-vocabulary words) and character-level tokenization (which results in excessively long sequences and lacks semantic meaning per token). 
+
+### How WordPiece Works
+
+WordPiece tokenization breaks down rare or unknown words into smaller, frequently used subword units (or characters). It operates on a greedy, bottom-up approach:
+
+1. **Initialization:** The vocabulary is initialized with all individual characters in the training corpus, plus a special set of symbols (e.g., punctuation, special tokens like `[PAD]` or `[UNK]`).
+2. **Merging Iterations:** The algorithm analyzes a training corpus and iteratively merges pairs of subwords to form new tokens. 
+3. **Scoring Function:** Unlike Byte-Pair Encoding (BPE), which merges the most *frequently* occurring pair of bytes/characters, WordPiece merges the pair that **maximizes the likelihood of the training data** according to a language model. Mathematically, it scores pairs based on the ratio of their joint frequency to the product of their individual frequencies. This ensures that only prefix/suffix combinations that heavily improve the model's predictive power are merged.
+
+### Key Characteristics
+
+* **Prefix Representation:** WordPiece uses a special continuation symbol—typically `##`—to denote subwords that appear in the middle or at the end of a word. For example, the word `""playing""` might be tokenized as `[""play"", ""##ing""]`. This allows the model to distinguish between the standalone word ""ing"" and the suffix ""##ing"".
+* **Handling Out-of-Vocabulary (OOV) Words:** If the tokenizer encounters a completely unknown word during inference, it decomposes the word down to individual characters. If a character is also missing, it falls back to an unknown token (`[UNK]`).
+
+### Important Technical Terms
+
+* **Tokenization:** The process of breaking down a raw text string into smaller pieces (tokens) such as words, subwords, or characters, which can then be converted into numerical IDs for neural networks.
+* **Out-of-Vocabulary (OOV):** Words present in the evaluation or inference data that were never seen during the training of the tokenizer or model. WordPiece mitigates OOV issues by reducing words to known subwords or characters.
+* **Byte-Pair Encoding (BPE):** A closely related subword tokenization algorithm (used by GPT models) that merges frequent symbol pairs based purely on frequency counts rather than a language model likelihood score.",100.0
+Zero-shot,Q005,What is SentencePiece?,SentencePiece is a language-independent tokenizer that can train directly on raw text and supports BPE and Unigram models.,"**SentencePiece** is an unsupervised text tokenizer and detokenizer primarily used for Natural Language Processing (NLP). Developed by Google, it treats the input text as a raw sequence of characters, making it language-independent by not relying on pre-determined spaces or language-specific rules. It uses subword algorithms like Byte-Pair Encoding (BPE) and Unigram to segment text into tokens for machine learning models.",75.0
+Few-shot,Q005,What is SentencePiece?,SentencePiece is a language-independent tokenizer that can train directly on raw text and supports BPE and Unigram models.,Answer: SentencePiece is an unsupervised text tokenizer and detokenizer mainly used for Neural Network-based text generation systems where the vocabulary size is predetermined.,0.0
+Role prompting,Q005,What is SentencePiece?,SentencePiece is a language-independent tokenizer that can train directly on raw text and supports BPE and Unigram models.,"**SentencePiece** is an unsupervised text tokenizer and detokenizer developed by Google. It is primarily used in Natural Language Processing (NLP) and Large Language Models (LLMs) to convert raw text into a sequence of subword units (and vice versa) prior to model training and inference.
+
+Unlike traditional tokenizers that rely heavily on language-specific pre-tokenization rules (such as splitting text by whitespace and punctuation), SentencePiece treats the input text strictly as a raw byte stream. 
+
+---
+
+### Key Technical Characteristics
+
+1. **Language-Independent (Language Agnostic):**
+   Because SentencePiece does not rely on whitespace or punctuation to define words, it works seamlessly across morphologically rich languages (like English or German) and whitespace-free languages (like Chinese, Japanese, and Thai).
+
+2. **Algorithm Support:**
+   SentencePiece implements two core subword tokenization algorithms:
+   * **Byte-Pair Encoding (BPE):** Starts with individual characters and iteratively merges the most frequent pairs of symbols.
+   * **Unigram Language Model:** Starts with a large vocabulary of potential subwords and iteratively prunes the least useful symbols based on a probabilistic language model.
+
+3. **Reversibility (Lossless Tokenization):**
+   In standard tokenizers, information is often lost regarding where spaces were located. SentencePiece explicitly treats the whitespace character (represented visually as `_` or `U+2581`) as a basic symbol. This ensures that the tokenization process is **fully reversible**—you can convert text to tokens and back to the exact original text without information loss.
+
+4. **End-to-End System:**
+   SentencePiece performs tokenization directly on raw text strings without needing external modules like rule-based normalizers or stemmers.
+
+---
+
+### Why is SentencePiece Crucial for Modern LLMs?
+
+Modern LLMs (such as LLaMA, T5, and Mistral) rely on fixed vocabulary sizes. SentencePiece solves several critical NLP challenges:
+* **The Out-of-Vocabulary (OOV) Problem:** By breaking rare or unseen words down into smaller subword units (or even individual characters/bytes), the model can process any arbitrary text without encountering unknown (`[UNK]`) tokens.
+* **Vocabulary Optimization:** It allows engineers to define a strict vocabulary size (e.g., 32,000 or 256,000 tokens) that balances computational efficiency with semantic representation.",100.0
+Zero-shot,Q006,What is the difference between BPE and WordPiece?,"Both are subword tokenization methods, but BPE merges frequent symbol pairs while WordPiece uses a vocabulary learning approach based on the usefulness of word pieces.","The main differences between Byte-Pair Encoding (BPE) and WordPiece are:
+
+*   **Merge Criterion:** BPE merges the most **frequent** pair of bytes or subwords. WordPiece merges the pair that maximizes the **likelihood of the training data** (based on a language model).
+*   **Handling of Out-of-Vocabulary (OOV) tokens:** WordPiece is designed to fall back on character-level representations (like subword prefixes/suffixes) more robustly when encountering unknown words.",100.0
+Few-shot,Q006,What is the difference between BPE and WordPiece?,"Both are subword tokenization methods, but BPE merges frequent symbol pairs while WordPiece uses a vocabulary learning approach based on the usefulness of word pieces.","Answer: The main difference is that BPE merges the most frequent pair of bytes or characters, whereas WordPiece merges pairs based on a likelihood score that maximizes the language model's training data probability.",50.0
+Role prompting,Q006,What is the difference between BPE and WordPiece?,"Both are subword tokenization methods, but BPE merges frequent symbol pairs while WordPiece uses a vocabulary learning approach based on the usefulness of word pieces.","Both **Byte-Pair Encoding (BPE)** and **WordPiece** are subword tokenization algorithms used in Large Language Models (LLMs) to handle out-of-vocabulary (OOV) words and reduce vocabulary size. While they share a similar iterative merging philosophy, they differ fundamentally in **how they choose which symbols to merge**.
+
+Here is the technical breakdown of the differences:
+
+### 1. Byte-Pair Encoding (BPE)
+BPE originates from data compression. In the context of NLP (pioneered by Sennrich et al., 2015), it starts by treating all words as sequences of individual characters (plus an end-of-word symbol, e.g., `</w>`). 
+
+* **Merge Criterion (Frequency-based):** BPE counts the frequency of all symbol pairs in the training corpus. It iteratively merges the **most frequent pair** of adjacent bytes/characters to create a new, longer subword token.
+* **Selection Metric:** $\text{argmax}_{pair} \text{Count}(pair)$
+* **Usage:** GPT-2, GPT-3, RoBERTa, and BART.
+
+### 2. WordPiece
+WordPiece (Schuster & Nakajima, 2012) is very similar in its bottom-up approach (starting from characters and building up), but it uses a statistical model to evaluate merges.
+
+* **Merge Criterion (Likelihood-based):** Instead of just picking the most frequent pair, WordPiece evaluates pairs based on the **likelihood of the training data** if that pair were merged. It calculates a score for each pair, which is essentially the frequency of the pair divided by the product of the frequencies of its individual parts.
+* **Selection Metric:** $\text{argmax}_{pair} \frac{\text{Count}(AB)}{\text{Count}(A) \times \text{Count}(B)}$
+* **Continuation Prefix:** WordPiece explicitly marks subwords that continue a word using a specific prefix (e.g., `##` in BERT), whereas standard BPE relies on the position relative to the end-of-word token.
+* **Usage:** BERT, DistilBERT, and ELECTRA.
+
+---
+
+### Summary of Key Differences
+
+| Feature | Byte-Pair Encoding (BPE) | WordPiece |
+| :--- | :--- | :--- |
+| **Merge Selection** | Frequency-based (Greedy: highest raw count). | Likelihood-based (Statistical: maximizes language model probability). |
+| **Subword Marker** | Usually appends a symbol (e.g., `</w>`) to denote word boundaries. | Uses a prefix for continuation (e.g., `##ing` for ""playing""). |
+| **Primary Models** | GPT series, RoBERTa, LLaMA | BERT, MobileBERT |",100.0
+Zero-shot,Q007,Why can Telugu text produce different token counts from English text?,"Token counts depend on the tokenizer vocabulary, training data and how the language is represented in that vocabulary.","Telugu text can produce different token counts from English text because Large Language Models (LLMs) use subword tokenization algorithms (like BPE) trained primarily on English-heavy datasets. 
+
+As a result:
+1. **Vocabulary Representation:** English words are frequently stored as single tokens, whereas Telugu words—being morphologically rich and utilizing complex Unicode characters (like vowel modifiers and conjuncts)—are often split into multiple smaller subwords or individual characters.
+2. **Token-to-Word Ratio:** A single semantic concept expressed in Telugu typically requires more tokens to encode than the same concept in English.",75.0
+Few-shot,Q007,Why can Telugu text produce different token counts from English text?,"Token counts depend on the tokenizer vocabulary, training data and how the language is represented in that vocabulary.","Answer: Telugu text can produce different token counts from English text because tokenizers are usually trained on English-heavy data, requiring more tokens to encode non-English scripts like Telugu due to vocabulary limitations and how characters are broken down.",75.0
+Role prompting,Q007,Why can Telugu text produce different token counts from English text?,"Token counts depend on the tokenizer vocabulary, training data and how the language is represented in that vocabulary.","Telugu text can produce significantly more tokens than English text for the same semantic content because of how Large Language Models (LLMs) perform **tokenization**—the process of breaking text into smaller sub-word units (tokens) that the model can process. 
+
+The primary reasons for this discrepancy are rooted in vocabulary representation, script complexity, and morphology:
+
+### 1. Vocabulary Bias in Tokenizer Training
+Most popular LLMs (e.g., Llama, GPT-4) are trained on massive web corpora that are overwhelmingly dominated by English and other Latin-alphabet languages. 
+* **Tokenizers (e.g., Byte-Pair Encoding or WordPiece)** are optimized to compress the most frequent text efficiently. 
+* Because English is heavily represented, common English words (e.g., ""the"", ""and"") are often assigned a **single token**.
+* Conversely, Telugu appears in much smaller quantities in training data. Consequently, Telugu words, sub-words, and characters are rarely assigned dedicated single tokens and must be broken down into much smaller fragments.
+
+### 2. Complex Script and Unicode Representation
+Telugu is an **abugida** (a segmental writing system based on consonants) with a complex visual layout involving numerous characters, vowel modifiers (*guninthalu*), and conjuncts (*ottulu*).
+* **Byte-Pair Encoding (BPE):** Many tokenizers operate at the byte level (UTF-8). In UTF-8 encoding, standard English ASCII characters (a–z) take up **1 byte** each. However, Unicode characters for non-Latin scripts like Telugu typically require **3 bytes** per character.
+* Because BPE merges frequent byte sequences, the lack of frequent co-occurrence patterns in Telugu training data means the tokenizer falls back to treating individual syllables, characters, or even bytes as separate tokens.
+
+### 3. Agglutinative Morphology
+Telugu is a highly **agglutinative language**, meaning that grammatical cases, postpositions, tense markers, and pronouns are suffixed directly to root words to form single, long compound words. 
+* In English, these concepts are often expressed as separate, short tokens (e.g., ""to the house"" = 3 words/tokens).
+* In Telugu, the equivalent might be expressed as a single complex word. Because the tokenizer's vocabulary lacks this specific compound word, it fragments the long word into multiple sub-word tokens (morphemes or character chunks), inflating the token count.
+
+### Summary
+In short, Telugu requires more tokens because tokenizers are optimized for English. The combination of **under-representation in training data**, **multi-byte Unicode representation**, and **agglutinative word structures** forces tokenizers to break Telugu text down into much finer-grained sub-units than English.",75.0
+Zero-shot,Q008,What is a token ratio?,Token ratio is the number of tokens divided by the number of words in the input text.,"A **token ratio** typically refers to the ratio between **input (prompt) tokens** and **output (generated) tokens** in Large Language Models (LLMs). 
+
+It is used to measure, predict, or optimize computational costs, API pricing, and context window usage (e.g., a 3:1 input-to-output ratio means three times more tokens are read than generated). 
+
+*(Note: In computer science or linguistics, it can also refer to the ratio of unique words/tokens to total words/tokens, known as the Type-Token Ratio.)*",66.67
+Few-shot,Q008,What is a token ratio?,Token ratio is the number of tokens divided by the number of words in the input text.,Answer: A token ratio is the proportion of tokens from a specific category or language compared to the total number of tokens in a dataset.,33.33
+Role prompting,Q008,What is a token ratio?,Token ratio is the number of tokens divided by the number of words in the input text.,"In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), a **token ratio** refers to the numerical proportion between the number of **tokens** (the fundamental units of text processed by an LLM) and another metric, most commonly **words**, **characters**, or **bytes**.
+
+### Technical Context & Terms
+
+*   **Token:** A sub-word chunk of text. LLMs do not read raw text or individual words directly; instead, they use a **tokenizer** (such as Byte-Pair Encoding or WordPiece) to break text into numerical tokens. For example, the word *""unbelievable""* might be split into three tokens: `[ ""un"", ""believ"", ""able"" ]`.
+*   **Tokenization:** The algorithmic process of converting a raw text string into a sequence of token IDs.
+
+---
+
+### Common Types of Token Ratios
+
+1.  **Token-to-Word Ratio (Efficiency Metric)**
+    *   *Definition:* The average number of tokens generated per word.
+    *   *Significance:* English text typically has a token-to-word ratio of about **1.3 to 1.5** (meaning 100 words equals roughly 130–150 tokens). However, this ratio varies wildly depending on the language. Low-resource languages (like Hindi, Japanese, or Arabic) often have much higher ratios (e.g., 3x to 4x higher than English) because the tokenizer's vocabulary lacks sub-word units for those languages, forcing it to fall back on character- or byte-level representations. 
+    *   *Impact:* Higher token ratios for non-English languages mean they consume context window space much faster and cost significantly more to process via API.
+
+2.  **Token-to-Character Ratio (Compression Metric)**
+    *   *Definition:* The ratio of tokens to the total character count (usually averaging around **0.25 to 0.35** for English, or roughly 4 characters per token).
+
+3.  **Input-to-Output Ratio (Workload Metric)**
+    *   *Definition:* In conversational AI or agentic workflows, this is the ratio of prompt tokens (input) to generated tokens (output). This helps in capacity planning and estimating latency, as prompt processing (prefill) and token generation (decoding) have different computational bottlenecks.
+
+### Why Token Ratios Matter
+*   **Context Window Management:** LLMs have strict limits on maximum context lengths (e.g., 8K, 128K, or 1M tokens). Knowing the token ratio helps developers predict whether a document will fit into the model's memory.
+*   **Cost Optimization:** Commercial LLMs bill users based strictly on token counts (per million input/output tokens). Understanding language-specific token ratios is vital for budgeting global applications.",66.67
+Zero-shot,Q009,What are input tokens?,"Input tokens are the tokens sent to a language model, including the prompt and other supplied context.","**Input tokens** are the fundamental units of text (such as words, parts of words, or characters) that you feed into an AI model. The model breaks your prompt down into these tokens to process, understand, and generate a response.",75.0
+Few-shot,Q009,What are input tokens?,"Input tokens are the tokens sent to a language model, including the prompt and other supplied context.","Answer: Input tokens are the segments of text, such as words or subwords, that a model takes as input and converts into numbers for processing.",50.0
+Role prompting,Q009,What are input tokens?,"Input tokens are the tokens sent to a language model, including the prompt and other supplied context.","### What are Input Tokens?
+
+In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), **input tokens** are the discrete pieces of data—words, parts of words, characters, or punctuation—into which raw input text is broken down so that a neural network can process it. 
+
+Because machine learning models operate exclusively on numbers rather than raw text, tokenization is the mandatory first step in any NLP pipeline.
+
+---
+
+### Key Technical Terms Explained
+
+To fully understand input tokens, it helps to understand the mechanism behind them:
+
+1. **Tokenization:** The computational process of segmenting a continuous stream of text (a prompt, sentence, or document) into smaller, manageable units called **tokens**. 
+2. **Tokenizer:** The algorithm responsible for performing tokenization. Modern LLMs predominantly use **Subword Tokenization** algorithms (such as Byte-Pair Encoding [BPE] or WordPiece). 
+   * *Example:* A tokenizer might split the rare word *""unbreakable""* into two subword tokens: `[""un"", ""breakable""]`. This allows the model to handle words it has never seen before by combining known subwords.
+3. **Token ID (Vocabulary Mapping):** Once the text is split into tokens, the tokenizer maps each token to a unique integer (its **Token ID**) from the model’s predefined **Vocabulary** (a fixed list of all tokens the model understands). 
+   * *Example:* The string *""Hello world""* might be converted to the sequence of IDs `[15496, 995]`. These numbers are what actually get fed into the model's embedding layer.
+4. **Context Window:** The maximum number of tokens (both input and generated output combined) that an LLM can process at one time. For instance, a model with a 128k context window can ingest up to 128,000 input tokens in a single prompt.
+
+---
+
+### Why Input Tokens Matter
+
+* **Pricing and Compute:** API providers (like OpenAI or Anthropic) bill users based on the number of input tokens processed and output tokens generated.
+* **Model Limits:** Exceeding the model's maximum input token limit results in truncation or errors.
+* **Language Efficiency:** Tokenizers are usually optimized for English. Non-English languages often require more tokens to represent the same semantic meaning, making them more ""expensive"" to process in terms of context length and compute.",100.0
+Zero-shot,Q010,What are output tokens?,Output tokens are the tokens generated by a language model in its response.,"**Output tokens** are the pieces of text (words, parts of words, or characters) generated by an AI model in response to a user's prompt. They represent the model's generated output, which is typically billed or measured in terms of token count.",100.0
+Few-shot,Q010,What are output tokens?,Output tokens are the tokens generated by a language model in its response.,"Answer: Output tokens are the units of text, such as words or word fragments, generated by a language model as a response.",100.0
+Role prompting,Q010,What are output tokens?,Output tokens are the tokens generated by a language model in its response.,"In the context of Generative AI and Large Language Models (LLMs), **output tokens** are the fundamental units of text that the model generates, produces, or ""writes"" in response to a user's prompt. 
+
+### Technical Explanation
+
+1. **What is a Token?**
+   LLMs do not process text as whole words or individual letters. Instead, they use a process called **tokenization** to break text down into smaller chunks called **tokens**. A token can be a full word, part of a word (like a syllable or suffix), a single character, or punctuation marks. Roughly speaking, 1 token is equivalent to about 4 characters or 0.75 words in English.
+
+2. **Input vs. Output Tokens:**
+   * **Input Tokens (Prompt Tokens):** The text you provide to the model as instructions or context.
+   * **Output Tokens (Completion Tokens):** The text generated by the model autoregressively (one token at a time) to answer the prompt.
+
+3. **How Output Tokens are Generated:**
+   LLMs generate output tokens probabilistically. Given the input tokens, the model calculates a probability distribution over its entire **vocabulary** (the total set of unique tokens it was trained to recognize) and selects the most appropriate next token. This process repeats iteratively until the model generates a special **end-of-sequence (EOS) token** or hits a pre-defined length limit.
+
+### Why Output Tokens Matter
+* **Cost and Pricing:** Commercial LLM APIs (like OpenAI, Anthropic, or Google) typically bill users separately for input and output tokens, with output tokens generally costing more because they require more computational resource (autoregressive decoding) than processing the input all at once (parallel processing/pre-filling).
+* **Context Windows:** Every model has a fixed maximum context window (e.g., 128,000 tokens), which is the total combined limit for both input and output tokens in a single interaction. 
+* **Latency:** The number of output tokens directly dictates the response time; generating more tokens takes more processing time.",100.0
+Zero-shot,Q011,How is LLM API cost calculated?,"API cost is calculated by multiplying input tokens by the input rate and output tokens by the output rate, then adding the two costs.","LLM API cost is typically calculated based on **token usage** (the number of words and characters processed), measured separately for:
+
+1. **Input Tokens:** The prompt you send to the model.
+2. **Output Tokens:** The response generated by the model.
+
+Pricing is usually charged per **1,000 or 1 million tokens**, with output tokens generally costing more than input tokens. Some advanced models also factor in context caching or fine-tuning storage fees.",50.0
+Few-shot,Q011,How is LLM API cost calculated?,"API cost is calculated by multiplying input tokens by the input rate and output tokens by the output rate, then adding the two costs.",Answer: LLM API cost is typically calculated based on the total number of input and output tokens processed during a request.,25.0
+Role prompting,Q011,How is LLM API cost calculated?,"API cost is calculated by multiplying input tokens by the input rate and output tokens by the output rate, then adding the two costs.","Large Language Model (LLM) API costs are primarily calculated based on **token usage**, measured per million tokens (or sometimes per thousand tokens). 
+
+### 1. The Core Unit: Tokens
+A **token** is the fundamental unit of text that an LLM processes. Tokens are not words; they are chunks of characters. As a general rule of thumb, 1 token $\approx$ 0.75 words in English (or 100 tokens $\approx$ 75 words). 
+
+API providers typically charge different rates for two types of tokens:
+*   **Prompt (Input) Tokens:** The text you send to the model (including your system prompt, user query, and any conversation history).
+*   **Completion (Output) Tokens:** The text generated by the model in response.
+
+*Output tokens are almost always more expensive than input tokens* because generation is computationally heavier (autoregressive decoding requires running the model sequentially for every new token).
+
+### 2. Standard Cost Formula
+The basic formula for a single API call is:
+
+$$\text{Cost} = \left( \frac{\text{Input Tokens}}{1,000,000} \times \text{Input Price} \right) + \left( \frac{\text{Output Tokens}}{1,000,000} \times \text{Output Price} \right)$$
+
+*Example (Hypothetical Pricing):*
+*   Input: \$2.00 per million tokens
+*   Output: \$8.00 per million tokens
+*   If your prompt is 10,000 tokens and the response is 2,000 tokens:
+    *   Input Cost: $(10,000 / 1,000,000) \times \$2.00 = \$0.02$
+    *   Output Cost: $(2,000 / 1,000,000) \times \$8.00 = \$0.016$
+    *   **Total Cost:** $\$0.036$
+
+---
+
+### 3. Advanced Cost Factors
+Beyond basic input/output pricing, modern LLM providers introduce variables that affect the final bill:
+
+*   **Context Caching:** Some providers (like Anthropic and Google) offer discounts on input tokens if you repeatedly send the same large block of text (e.g., a massive codebase or long PDF). The system caches the processed attention states, reducing computation and cost.
+*   **Batch APIs:** Providers often offer a 50% discount if you submit requests asynchronously via a ""Batch API"" to be processed within 24 hours during off-peak times.
+*   **Fine-Tuning:** If you train a custom model on your own data, you typically pay an upfront training cost (per token processed during training) plus a higher hosting/inference cost for the resulting model.
+*   **Multimodal Inputs:** Processing images, audio, or video requires converting them into embeddings. Providers usually calculate this by converting media into an equivalent number of image tokens based on resolution and size.",50.0
+Zero-shot,Q012,What is a context window?,"A context window is the maximum amount of tokens a model can process in a single interaction, subject to the model's limits.","A **context window** is the maximum amount of text (measured in tokens, which are words or parts of words) that a Large Language Model (LLM) can process at one time, encompassing both the input prompt and the generated output.",100.0
+Few-shot,Q012,What is a context window?,"A context window is the maximum amount of tokens a model can process in a single interaction, subject to the model's limits.","Answer: A context window is the maximum amount of text, measured in tokens, that a large language model can process and remember at one time.",100.0
+Role prompting,Q012,What is a context window?,"A context window is the maximum amount of tokens a model can process in a single interaction, subject to the model's limits.","In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), a **context window** refers to the maximum amount of text—measured in **tokens** (words, parts of words, or characters)—that a model can process at a single time. 
+
+It acts as the model's ""working memory"" for a given interaction.
+
+### How It Works
+When you interact with an LLM, the entire conversation history (your prompts and the model’s previous responses), along with any instructions or documents you provide, must fit within this window. 
+
+* **Input limit:** The model reads everything currently inside the context window to generate the next token.
+* **Sliding window / Forgetting:** If the conversation exceeds the context window limit, older information falls outside the window and is ""forgotten"" by the model, which can lead to a loss of conversational continuity.
+
+### Key Technical Terms
+* **Token:** The fundamental unit of text processed by an LLM. A token is roughly 4 characters or 0.75 words in English. For example, the sentence *""Generative AI is fast""* might be broken down into 5 tokens: `[Gen]`, `[-er]`, `[-ative]`, `[AI]`, `[is]`, `[fast]`.
+* **Self-Attention Mechanism:** The core mathematical architecture behind modern LLMs (Transformers) that allows the model to weigh the relationships between words across the entire context window, regardless of their distance from one another.
+
+### Why It Matters
+A larger context window (e.g., expanding from 4,000 tokens to over 1 million tokens in modern models) enables LLMs to analyze entire books, complex codebases, or hours of audio in a single prompt, rather than just short paragraphs. However, larger context windows require significantly more computational power and memory (RAM).",100.0
+Zero-shot,Q013,What is a rate limit in an LLM API?,"A rate limit restricts API usage over a period of time, such as requests per minute or tokens per minute.","A rate limit in an LLM API is a restriction set by the provider on how many requests a user can make, or how many tokens they can consume, within a specific timeframe (e.g., per minute or per day). It is used to prevent abuse, manage server load, and ensure fair resource distribution among users.",100.0
+Few-shot,Q013,What is a rate limit in an LLM API?,"A rate limit restricts API usage over a period of time, such as requests per minute or tokens per minute.","Question: What is a rate limit in an LLM API?
+Answer: A rate limit is a restriction set by an API provider on the number of requests a user can make within a specific time period.",50.0
+Role prompting,Q013,What is a rate limit in an LLM API?,"A rate limit restricts API usage over a period of time, such as requests per minute or tokens per minute.","### What is a Rate Limit in an LLM API?
+
+A **rate limit** in a Large Language Model (LLM) API is a restriction imposed by the service provider on the number of requests a user or application can make within a specified time window. 
+
+If a client exceeds this threshold, the API typically responds with an HTTP status code **`429 Too Many Requests`**, temporarily blocking further interactions until the window resets.
+
+---
+
+### Why Rate Limits Exist
+
+LLM inference is computationally expensive, requiring massive parallel processing on specialized hardware (GPUs/TPUs). Rate limits are critical infrastructure controls used to:
+1. **Prevent Abuse & Denial of Service (DoS):** Stop malicious actors or runaway scripts from overwhelming or crashing the servers.
+2. **Ensure Fair Usage:** Guarantee that compute resources are distributed equitably among all developers and tenants.
+3. **Manage Infrastructure Load:** Protect downstream databases and tokenizers from traffic spikes, maintaining predictable latency.
+4. **Enforce Monetization Tiers:** Differentiate service levels (e.g., Free vs. Enterprise tiers) based on allowed throughput.
+
+---
+
+### Common Metrics Used for LLM Rate Limits
+
+Unlike traditional web APIs that usually count only the number of requests, LLM APIs enforce limits based on the computational cost of language generation:
+
+* **RPM (Requests Per Minute):** The maximum number of API calls allowed in a 60-second window.
+* **TPM (Tokens Per Minute):** The maximum number of combined input (prompt) and output (generated) **tokens** allowed per minute. 
+  * *Technical Term — **Token** basic units of text (words or sub-words) that LLMs process and generate. Because longer prompts consume more GPU memory and compute time, TPM is often the most restrictive limit for LLM applications.*
+* **RPD (Requests Per Day):** A daily ceiling used primarily on free tiers to cap total resource consumption over 24 hours.
+
+---
+
+### Handling Rate Limits in Production
+
+Because LLM generation times vary and traffic fluctuates, production systems must implement resilience patterns to handle rate limits gracefully:
+
+* **Exponential Backoff:** An algorithm where the client waits for an increasing amount of time (e.g., 1s, 2s, 4s, 8s) after receiving a `429` error before retrying the request.
+* **Token Bucket / Leaky Bucket Algorithms:** Client-side rate-limiting algorithms used to queue and throttle outgoing requests so they never breach the provider's limits.
+* **Load Balancing / Multi-Key Rotation:** Distributing traffic across multiple API keys or different LLM providers (e.g., fallback from OpenAI to Anthropic) to maintain high availability.",100.0
+Zero-shot,Q014,Why is monitoring token usage important?,"Monitoring token usage helps estimate API costs, manage budgets and identify excessive usage.","Monitoring token usage is important primarily for **cost control**, as LLM APIs typically charge per token. It is also crucial for **performance optimization**, ensuring prompts fit within context window limits to prevent errors, truncation, and latency issues.",50.0
+Few-shot,Q014,Why is monitoring token usage important?,"Monitoring token usage helps estimate API costs, manage budgets and identify excessive usage.","Answer: Monitoring token usage is important to control costs, prevent API rate-limit errors, and optimize model performance.",75.0
+Role prompting,Q014,Why is monitoring token usage important?,"Monitoring token usage helps estimate API costs, manage budgets and identify excessive usage.","As an expert in Generative AI and Large Language Models (LLMs), I can break down the importance of monitoring token usage into three primary pillars: **Cost Management**, **Performance & Reliability**, and **Security & Governance**.
+
+---
+
+### What is a Token?
+Before diving in, it is vital to define the unit of currency in LLMs. **Tokens** are the fundamental chunks of text that a model processes—ranging from a fraction of a word to a full word (roughly 4 characters or 0.75 words in English). APIs bill users per token for both **inputs** (prompts) and **outputs** (generations).
+
+---
+
+### Why Monitoring Token Usage is Crucial
+
+#### 1. Financial Cost Control
+* **Pay-As-You-Go Economics:** Most commercial LLM APIs (e.g., OpenAI, Anthropic, Google) charge per token. Without strict monitoring, a single recursive loop in an application, an unoptimized prompt, or a viral user surge can result in unexpected, catastrophic API bills overnight.
+* **Budget Forecasting:** Tracking token consumption patterns allows organizations to accurately forecast operational expenditures (OpEx) and optimize their ROI.
+
+#### 2. Adherence to Context Windows
+* **Context Window Limits:** Every LLM has a strict maximum **context window** (the maximum number of input and output tokens it can handle in a single request, e.g., 8k, 128k, or 1M+ tokens). 
+* **Preventing Failures:** Monitoring ensures that payloads do not exceed this hard limit, which would otherwise trigger API errors, crash the application, or cause the model to abruptly cut off responses.
+* **Managing Truncation:** It allows developers to intelligently implement **RAG (Retrieval-Augmented Generation)** strategies—such as chunking documents or summarizing history—to fit crucial data into the window without losing context.
+
+#### 3. Latency and Performance Optimization
+* **Time-to-First-Token (TTFT) and Generation Speed:** LLMs generate text autoregressively (one token at a time). Larger input prompts increase the time it takes for the model to process the context before generating the first token. 
+* **User Experience:** By monitoring and minimizing unnecessary verbose tokens in prompts, developers can significantly reduce latency and maintain a snappy, real-time user experience.
+
+#### 4. Security and Abuse Detection
+* **Denial of Wallet (DoW) Attacks:** Malicious actors may attempt to exhaust an application’s resources by sending massive, complex inputs designed to maximize token generation. Monitoring helps detect anomalous usage spikes in real time.
+* **Prompt Injection Defense:** Monitoring helps track if users are attempting to bypass safety filters by injecting excessively long or obfuscated strings.
+
+---
+
+### Summary
+In short, monitoring token usage transforms LLM operations from an unpredictable expense into a manageable, performant, and secure engineering system.",50.0
+Zero-shot,Q015,What is autoregressive generation?,Autoregressive generation is the process of generating one token at a time using previously available tokens as context.,"**Autoregressive generation** is a method used by AI models (like large language models) to generate data, such as text, sequentially—one token (word or character) at a time. 
+
+It works by using the previously generated tokens as context (input) to predict and generate the very next token, repeating the process until the full output is complete.",75.0
+Few-shot,Q015,What is autoregressive generation?,Autoregressive generation is the process of generating one token at a time using previously available tokens as context.,"Answer: Autoregressive generation is a method where a model generates sequential data, such as text, one element at a time by using previously generated elements as context.",50.0
+Role prompting,Q015,What is autoregressive generation?,Autoregressive generation is the process of generating one token at a time using previously available tokens as context.,"**Autoregressive generation** is a method of sequence generation—commonly used in Large Language Models (LLMs) like GPT—where data (such as text) is produced sequentially, **one token at a time**, with each newly generated token conditioned on all the previously generated tokens.
+
+### How It Works
+
+1. **Context Window:** The model takes an initial input sequence (the prompt), often referred to as the context.
+2. **Probability Distribution:** The model processes this context and outputs a probability distribution over its entire vocabulary for the *very next* token (a token can be a word, part of a word, or a character).
+3. **Token Selection:** A single token is selected from this distribution using a decoding strategy (such as greedy search, sampling, or beam search).
+4. **Append and Repeat:** This newly generated token is appended to the input sequence, and the combined sequence becomes the new context for the next step.
+5. **Termination:** The process repeats iteratively until the model generates a special End-of-Sequence (EOS) token or reaches a maximum length limit.
+
+### Key Technical Terms
+
+* **Token:** The fundamental unit of text that an LLM processes and generates (e.g., words, subwords, or characters).
+* **Conditioning:** The mathematical process where the probability of the current output depends on the history of previous inputs ($P(x_t | x_1, x_2, ..., x_{t-1})$).
+* **Causal Masking:** A mechanism used inside Transformer-based autoregressive models (specifically in the self-attention layers) to prevent the model from ""cheating"" by looking at future tokens in the training data. It ensures that token $t$ can only attend to tokens $1$ through $t-1$.
+
+### Limitations
+Because generation is strictly sequential, **parallelization during inference is impossible** for the generation phase—each token must wait for the previous one to be computed. This makes generation computationally expensive and time-consuming, as the model must perform a full forward pass through the neural network for every single token produced.",75.0
+Zero-shot,Q016,What is next-token prediction?,Next-token prediction is the task of estimating the probability of possible next tokens based on the preceding sequence.,"**Next-token prediction** is the foundational machine learning task where a model is trained to predict the most likely subsequent word, sub-word, or character (a ""token"") given a sequence of preceding text. It is the core mechanism used to train Large Language Models (LLMs) like GPT.",0.0
+Few-shot,Q016,What is next-token prediction?,Next-token prediction is the task of estimating the probability of possible next tokens based on the preceding sequence.,Answer: Next-token prediction is a machine learning task where a model predicts the most likely next word or character in a sequence based on the previous context.,0.0
+Role prompting,Q016,What is next-token prediction?,Next-token prediction is the task of estimating the probability of possible next tokens based on the preceding sequence.,"**Next-token prediction** is the foundational training objective and inference mechanism for autoregressive Generative AI models, particularly Large Language Models (LLMs) like GPT-4 or LLaMA. 
+
+At its core, it is the task of predicting the most statistically probable subsequent element (token) in a sequence, given all the preceding elements.
+
+---
+
+### How It Works
+
+1. **Tokenization:** Raw text is first broken down into smaller chunks called **tokens** (which can be words, parts of words, or punctuation) and converted into numerical IDs.
+2. **Context Window:** The model takes a sequence of input tokens as context.
+3. **Probability Distribution:** The model's neural network (typically a Transformer architecture) processes this context and outputs a **probability distribution** over the entire vocabulary (the complete set of tokens the model knows). This represents how likely every possible token is to appear next.
+4. **Sampling:** A specific token is selected from this distribution using decoding strategies (e.g., *greedy decoding* picks the absolute highest probability, while *sampling* introduces controlled randomness).
+5. **Autoregression:** The newly generated token is appended to the input sequence, and the process repeats to generate the subsequent token. This step-by-step loop is known as **autoregressive generation**.
+
+---
+
+### Why It Matters
+
+* **Self-Supervised Pre-training:** Next-token prediction allows LLMs to be trained on massive, unlabelled datasets (like the internet or books). The model simply learns by masking parts of a sentence and trying to guess what comes next. No human annotation is required.
+* **Emergent Abilities:** Despite its simplicity—guessing just one token at a time—scaling up next-token prediction across massive models with billions of parameters results in ""emergent abilities,"" allowing models to translate languages, write code, reason, and converse.
+
+### Key Technical Terms
+
+* **Token:** The fundamental unit of text processed by an LLM (roughly 3/4 of an English word on average).
+* **Autoregressive:** A statistical or neural model where the output depends linearly (or non-linearly, in deep learning) on its own previous outputs. In LLMs, the model feeds its generated tokens back as part of the input for the next step.
+* **Probability Distribution:** A mathematical function that calculates the probability of occurrence of all possible mutually exclusive outcomes (in this case, every token in the model's vocabulary).
+* **Vocabulary:** The predefined, fixed list of all unique tokens that a specific model can understand and generate.",33.33
+Zero-shot,Q017,What is a probability distribution in language generation?,"A probability distribution assigns probabilities to possible next tokens, with the probabilities summing to one.","In language generation, a **probability distribution** is a mathematical function that assigns a probability to every possible next word (or token) in a given context. It determines how likely each word in the vocabulary is to appear next, allowing the model to select the most appropriate continuation.",0.0
+Few-shot,Q017,What is a probability distribution in language generation?,"A probability distribution assigns probabilities to possible next tokens, with the probabilities summing to one.",Answer: A probability distribution in language generation is a mathematical function that assigns a probability to every possible next word or token in a sequence.,0.0
+Role prompting,Q017,What is a probability distribution in language generation?,"A probability distribution assigns probabilities to possible next tokens, with the probabilities summing to one.","In the context of language generation, a **probability distribution** is a mathematical function that assigns a probability to every possible next token (a word, subword, or character) in a given vocabulary, based on the preceding context. 
+
+Formally, given a sequence of text, a Language Model (LM) outputs a probability distribution $P(x_t | x_1, x_2, ..., x_{t-1})$ over the entire vocabulary, where the sum of all probabilities equals 1.0 (or 100%).
+
+---
+
+### Key Technical Terms
+
+*   **Token:** The fundamental unit of text processed by a language model. A token can be a full word, part of a word (subword, common in Byte-Pair Encoding), or a single punctuation mark.
+*   **Vocabulary:** The complete, fixed set of unique tokens that a language model knows and is capable of generating. 
+*   **Softmax Layer:** The final mathematical layer of a neural language model. It takes raw, unnormalized model scores (called **logits**) and converts them into a valid probability distribution where all values are between 0 and 1 and sum to 1.
+*   **Sampling / Decoding:** The process of selecting a specific token from this probability distribution to build the generated text. Strategies include *Greedy Decoding* (always picking the highest probability token), *Temperature Scaling* (adjusting the ""sharpness"" of the distribution), and *Top-k/Top-p Sampling* (restricting choices to the most likely subset).",25.0
+Zero-shot,Q018,What is greedy decoding?,Greedy decoding selects the next token with the highest probability at each generation step.,"**Greedy decoding** is a text generation method in language models where the model always selects the single most likely token (word or character) at each step of the generation process, based on the highest probability assigned by the model. 
+
+While fast and computationally efficient, it can lead to repetitive or suboptimal text because it ignores alternative paths that might lead to better overall sentences.",66.67
+Few-shot,Q018,What is greedy decoding?,Greedy decoding selects the next token with the highest probability at each generation step.,Answer: Greedy decoding is a text generation method where the model selects the word with the highest probability at each step.,66.67
+Role prompting,Q018,What is greedy decoding?,Greedy decoding selects the next token with the highest probability at each generation step.,"**Greedy decoding** is a deterministic decoding strategy used in autoregressive Large Language Models (LLMs) to generate text one token (word or sub-word) at a time. 
+
+At each step of the generation process, the model outputs a probability distribution over its entire vocabulary for the next token. Greedy decoding simply selects the token with the **highest probability** (the ""greedy"" choice) and appends it to the generated sequence before moving on to the next step.
+
+### How it Works (Step-by-Step)
+1. **Input:** The model receives a prompt (e.g., ""The capital of France is"").
+2. **Probability Distribution:** The model calculates the probability for every possible next token in its vocabulary.
+3. **Selection:** It chooses the single token with the maximum probability (e.g., ""Paris"").
+4. **Update:** The chosen token is added to the input sequence.
+5. **Iteration:** The process repeats until a stopping criterion is met (e.g., generating an End-of-Sequence `<EOS>` token or reaching a maximum length).
+
+---
+
+### Key Technical Terms Explained
+
+* **Autoregressive:** A model architecture where the output generated at the current step is fed back in as part of the input to generate the subsequent step.
+* **Token:** The fundamental unit of text processed by an LLM (can be a word, part of a word, or punctuation).
+* **Vocabulary:** The predefined set of all unique tokens that the LLM is capable of understanding and generating.
+
+---
+
+### Advantages and Disadvantages
+
+* **Advantages:**
+  * **Computationally Efficient:** It requires minimal computational overhead because it only ever evaluates and keeps the single top choice at each step (no branching or searching required).
+  * **Fully Deterministic:** Given the same prompt, greedy decoding will *always* produce the exact same output. This is useful for tasks requiring strict reproducibility.
+
+* **Disadvantages:**
+  * **Lack of Creativity and Diversity:** Because it always picks the most obvious, highest-probability word, the output can become repetitive, robotic, or generic.
+  * **Myopic (Short-sighted):** By committing exclusively to the local optimum (the best choice for the *current* step), it can trap the model in suboptimal global paths, missing out on sequences where an initially less-probable word leads to a much better overall sentence. 
+
+*(Note: To overcome these limitations, alternative decoding strategies like **Beam Search**, **Temperature Sampling**, **Top-k**, and **Top-p (nucleus) sampling** are commonly used.)*",100.0
+Zero-shot,Q019,What is sampling in text generation?,Sampling selects the next token according to the probability distribution rather than always selecting the highest probability token.,"**Sampling** in text generation is the process of selecting the next word (or token) based on a probability distribution generated by the model, rather than always choosing the absolute most likely word. 
+
+This introduces randomness, allowing the model to produce more diverse, creative, and natural-sounding text. Common sampling methods include temperature scaling, top-k, and top-p (nucleus) sampling.",100.0
+Few-shot,Q019,What is sampling in text generation?,Sampling selects the next token according to the probability distribution rather than always selecting the highest probability token.,Answer: Sampling in text generation is a technique used to select the next word or token based on predicted probability distributions rather than always choosing the most likely one.,100.0
+Role prompting,Q019,What is sampling in text generation?,Sampling selects the next token according to the probability distribution rather than always selecting the highest probability token.,"**Sampling** in text generation is the probabilistic process of selecting the next token (word, subword, or character) from a Large Language Model's (LLM) predicted probability distribution over the vocabulary, rather than simply picking the most likely one. 
+
+### Why is Sampling Necessary?
+LLMs do not inherently ""know"" the next word; instead, they output a **probability distribution**—a list of scores (logits transformed via the *Softmax* function) representing the likelihood of every possible token in the vocabulary following the current context. 
+
+If generation relied solely on **Greedy Decoding** (always picking the token with the highest probability), the output would be repetitive, robotic, and deterministic. Sampling introduces **creativity and diversity** by allowing lower-probability tokens to be selected occasionally.
+
+### Key Sampling Parameters & Techniques
+
+To control the balance between coherence and creativity, several sampling strategies and hyperparameters are used:
+
+1. **Temperature ($T$):** 
+   A scaling factor applied to the logits before computing Softmax. 
+   * *Low Temperature ($T \rightarrow 0$):* Sharpens the probability distribution, making high-probability tokens even more dominant (approaching greedy decoding).
+   * *High Temperature ($T > 1$):* Flattens the distribution, making the selection of less likely tokens more probable, resulting in more creative (and potentially nonsensical) output.
+
+2. **Top-k Sampling:**
+   Restricts the sampling pool to the $k$ most likely tokens, discarding the rest of the vocabulary entirely. For example, if $k=50$, the model will only sample from the top 50 most probable next words.
+
+3. **Top-p (Nucleus) Sampling:**
+   A more dynamic approach than Top-k. It restricts the sampling pool to the smallest set of tokens whose cumulative probability exceeds the threshold $p$ (e.g., $p = 0.90$). If a few words are very confident, the pool is small; if the model is uncertain, the pool expands.
+
+### Summary
+Sampling transforms a deterministic mathematical model into a generative one by treating the output probabilities as a roulette wheel, where words with higher probabilities have larger slots, but every plausible word has a chance of being spun.",100.0
+Zero-shot,Q020,What does temperature do during text generation?,Temperature controls the sharpness of the next-token probability distribution and influences the randomness of token selection.,"During text generation, temperature controls the **randomness and creativity** of the model's predictions:
+
+* **Lower temperature (closer to 0):** Makes the output more deterministic, predictable, and factual by favoring the most probable words.
+* **Higher temperature (closer to 1 or higher):** Flattens the probability distribution, making the output more diverse, creative, and surprising.",100.0
+Few-shot,Q020,What does temperature do during text generation?,Temperature controls the sharpness of the next-token probability distribution and influences the randomness of token selection.,Answer: Temperature controls the randomness and creativity of text generation by scaling the predicted probabilities of words.,50.0
+Role prompting,Q020,What does temperature do during text generation?,Temperature controls the sharpness of the next-token probability distribution and influences the randomness of token selection.,"In Large Language Models (LLMs), **temperature** is a hyperparameter that controls the **randomness and creativity** of the generated text by scaling the model's output logits before applying the Softmax function.
+
+### How it Works Technically
+
+1. **Logits:** When an LLM generates text, it first produces a raw, unnormalized score for every possible token in its vocabulary, called a **logit**.
+2. **The Softmax Function:** These logits are converted into a probability distribution using the Softmax function, which determines how likely each token is to be chosen next.
+3. **Applying Temperature ($T$):** Before Softmax, each logit ($z_i$) is divided by the temperature value ($T$): 
+   $$\text{Probability of token } i = \frac{e^{z_i / T}}{\sum_j e^{z_j / T}}$$
+
+---
+
+### Effects of Different Temperature Settings
+
+* **Low Temperature ($T \rightarrow 0$):** 
+  * Dividing logits by a very small number amplifies the differences between them. High logits become vastly higher than low ones.
+  * **Result:** The probability distribution becomes ""peaked."" The model almost always chooses the most probable token, resulting in deterministic, highly predictable, and repetitive output. (At $T=0$, it becomes strictly greedy decoding).
+  
+* **High Temperature ($T \rightarrow 1$ or higher):** 
+  * Dividing logits by a larger number flattens the differences between them. The probabilities of high-scoring and low-scoring tokens grow closer together.
+  * **Result:** The probability distribution becomes uniform. Lower-probability tokens have a much higher chance of being selected, leading to more diverse, creative, and sometimes erratic or nonsensical text.
+
+### Summary
+* **Low Temperature (e.g., 0.2):** Best for factual tasks, coding, and summarization where accuracy and consistency are critical.
+* **High Temperature (e.g., 0.8–1.2):** Best for creative writing, brainstorming, and roleplay where variety and novelty are desired.",100.0
+Zero-shot,Q021,What is top-k sampling?,Top-k sampling restricts token selection to the k tokens with the highest probabilities.,**Top-k sampling** is a decoding method used in generative AI models where the model restricts its next-token selection to the $k$ most probable candidates. It filters out all other low-probability words to prevent nonsensical outputs while still allowing for some creativity and variability in the generated text.,25.0
+Few-shot,Q021,What is top-k sampling?,Top-k sampling restricts token selection to the k tokens with the highest probabilities.,Answer: Top-k sampling is a text generation method where the model restricts its choice to the $k$ most likely next words and samples from that subset.,25.0
+Role prompting,Q021,What is top-k sampling?,Top-k sampling restricts token selection to the k tokens with the highest probabilities.,"**Top-k sampling** is a decoding strategy used in Large Language Models (LLMs) to generate more natural and diverse text during inference, moving beyond deterministic methods like greedy search.
+
+### How It Works
+
+When an LLM generates the next token (word or sub-word), the model outputs a probability distribution over its entire vocabulary. 
+
+1. **Filtering:** Top-k sampling restricts the choice of the next token to the **$k$** most likely candidates (where $k$ is a predefined integer, e.g., $k=40$). All other tokens with lower probabilities have their probabilities set to zero.
+2. **Rescaling:** The probabilities of the remaining $k$ tokens are renormalized so they sum to 1.
+3. **Sampling:** The next token is randomly sampled from this truncated distribution.
+
+### Technical Intuition & Analogy
+
+* **Greedy Search:** Always picks the token with the highest probability ($k=1$). This often leads to repetitive, generic, or robotic text.
+* **Pure Random Sampling:** Samples from the entire vocabulary, which can introduce irrelevant or nonsensical tokens (hallucinations).
+* **Top-k Sampling:** Acts as a quality filter. It cuts off the long ""tail"" of implausible tokens, ensuring the model only chooses from a pool of contextually sensible options, while still allowing for creativity and variability via random sampling.
+
+### Key Parameter
+* **$k$:** Controls the breadth of the sampling pool. A lower $k$ (e.g., $10$) makes the output more focused and deterministic. A higher $k$ (e.g., $100$) increases diversity and creativity, but also the risk of incoherence.
+
+### Limitations
+A major drawback of top-k is that $k$ is a static number. In predictable contexts, the model might be very confident in only 2 tokens, but top-k forces it to consider $k$ tokens, potentially introducing noise. Conversely, in highly ambiguous contexts, the top 50 tokens might all be valid, but top-k cuts off other good options beyond the threshold. This has largely led to the adoption of **Top-p (nucleus) sampling**, which dynamically adjusts the pool size based on cumulative probability.",100.0
+Zero-shot,Q022,What is top-p sampling?,Top-p sampling selects from the smallest set of highest-probability tokens whose cumulative probability reaches the specified threshold.,"**Top-p sampling** (also known as nucleus sampling) is a technique used in language models to generate text. Instead of picking only the single most likely next word, it dynamically selects from the smallest possible set of words whose cumulative probability exceeds a chosen threshold $p$ (e.g., $p = 0.9$). This allows for creative yet coherent text generation by cutting off extremely unlikely words while still allowing for variety.",100.0
+Few-shot,Q022,What is top-p sampling?,Top-p sampling selects from the smallest set of highest-probability tokens whose cumulative probability reaches the specified threshold.,Answer: Top-p sampling is a text generation method where a model selects the next word from a subset of vocabulary whose cumulative probability exceeds a chosen threshold $p$.,100.0
+Role prompting,Q022,What is top-p sampling?,Top-p sampling selects from the smallest set of highest-probability tokens whose cumulative probability reaches the specified threshold.,"**Top-p sampling** (also known as **nucleus sampling**) is a decoding technique used in Large Language Models (LLMs) to generate text that is both coherent and creative. 
+
+Instead of always picking the single most likely next word (greedy decoding) or sampling blindly from all possible words, top-p sampling dynamically adjusts the pool of eligible words based on their cumulative probability.
+
+---
+
+### How It Works
+
+1. **Probability Ranking:** When the model is asked to predict the next token (word or sub-word), it outputs a probability distribution over its entire vocabulary.
+2. **Sorting and Accumulating:** These tokens are sorted in descending order of their probabilities.
+3. **The Threshold ($p$):** The algorithm sets a cumulative probability threshold, $p$ (e.g., $p = 0.90$).
+4. **Forming the ""Nucleus"":** It adds tokens to the shortlist (the ""nucleus"") from the top down until the sum of their probabilities first exceeds $p$.
+5. **Random Sampling:** The model then randomly samples the final token *only* from this restricted shortlist, renormalizing their probabilities so they sum to 1. Tokens outside the nucleus are discarded (assigned a probability of 0).
+
+---
+
+### Key Technical Terms
+
+* **Token:** The fundamental unit of text processed by an LLM (can be a word, part of a word, or punctuation).
+* **Vocabulary:** The complete set of unique tokens the LLM understands and is capable of generating.
+* **Probability Distribution:** A mathematical function that calculates the probability of occurrence for every possible token in the vocabulary given the preceding context.
+* **Renormalization:** Adjusting the probabilities of the selected subset of tokens so that their combined sum equals $100\%$ (or $1.0$), ensuring a valid probability distribution for sampling.
+
+---
+
+### Why Use Top-p Sampling?
+
+* **Dynamic Adaptation:** Unlike **Top-k sampling** (which always keeps a fixed number of top words, say, $k=50$), top-p adapts to the model's certainty. 
+    * When the model is very sure about the next word (e.g., finishing the phrase *""peanut butter and...""*), the top few words will consume $90\%$ of the probability mass, resulting in a **small nucleus** (low diversity).
+    * When the model is uncertain (e.g., starting a new sentence), the probability is spread across many words, resulting in a **large nucleus** (higher diversity).
+* **Prevents Nonsense:** It cuts off the long ""tail"" of low-probability, irrelevant, or grammatically incorrect tokens, preventing the model from outputting gibberish while maintaining creativity.",100.0
+Zero-shot,Q023,What is an embedding in a language model?,An embedding is a numerical vector representation of a token or other input item.,"An **embedding** in a language model is a numerical representation of text (words, sentences, or documents) as a dense vector of numbers. 
+
+It captures the semantic meaning and contextual relationships of the text, placing similar words or concepts close to each other in a multi-dimensional vector space so that the computer can mathematically process human language.",75.0
+Few-shot,Q023,What is an embedding in a language model?,An embedding is a numerical vector representation of a token or other input item.,Answer: An embedding in a language model is a numerical representation of words or phrases where similar meanings are mapped to nearby points in a vector space.,75.0
+Role prompting,Q023,What is an embedding in a language model?,An embedding is a numerical vector representation of a token or other input item.,"In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), an **embedding** is a dense, low-dimensional vector representation of discrete data—such as words, sentences, or documents—in a continuous vector space. 
+
+### Technical Explanation
+Computers and neural networks cannot process raw text directly; they operate exclusively on numerical data. Historically, text was represented using **One-Hot Encoding**, where a word is mapped to a massive, sparse vector consisting mostly of zeros and a single 'one' at the index corresponding to the word in the vocabulary. 
+
+Embeddings solve the major limitations of one-hot encoding (sparsity and lack of semantic context) by mapping words into a continuous geometric space (typically ranging from hundreds to thousands of dimensions). 
+
+### Key Characteristics of Embeddings:
+1. **Semantic Capture (Distributional Hypothesis):** Embeddings are learned during model training such that words appearing in similar contexts are positioned close to one another in the vector space. For example, the vector for ""king"" minus ""man"" plus ""woman"" yields a vector very close to ""queen.""
+2. **Dense Vectors:** Unlike sparse one-hot vectors, every dimension in an embedding vector holds a continuous floating-point value that contributes to representing the latent features of the data.
+3. **Dimensionality Reduction:** They compress high-dimensional, sparse representations into compact vectors (e.g., reducing a vocabulary size of 100,000 words into a 768-dimensional vector space).
+
+### Why They Matter in LLMs
+Embeddings serve as the fundamental input layer for modern Transformer-based LLMs. When text is tokenized, each token is converted into an embedding. These embeddings are then combined with **Positional Encodings** (to preserve word order) and fed into the neural network, allowing the model to perform complex mathematical computations on language and capture deep contextual relationships.",100.0
+Zero-shot,Q024,What is a token ID?,A token ID is an integer that identifies a token in a tokenizer vocabulary.,"A **token ID** is a unique numerical identifier assigned to a specific word, part of a word (subword), or punctuation mark (collectively called a ""token"") in a language model's vocabulary. It allows AI models to process and understand text as numbers.",50.0
+Few-shot,Q024,What is a token ID?,A token ID is an integer that identifies a token in a tokenizer vocabulary.,Answer: A token ID is a unique numerical identifier assigned to a specific token in a vocabulary during text processing.,50.0
+Role prompting,Q024,What is a token ID?,A token ID is an integer that identifies a token in a tokenizer vocabulary.,"In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), a **token ID (Token Identifier)** is a unique integer that represents a specific text token within a model's predefined vocabulary. 
+
+### Technical Context & Explanation
+
+1. **Tokenization:** Before text can be processed by a neural network, it must be broken down into smaller pieces called **tokens** (which can be words, subwords, or characters) using a tokenizer algorithm (e.g., Byte-Pair Encoding).
+2. **Vocabulary:** The tokenizer maps every possible token it knows to a fixed-size list called the **vocabulary**. The size of this vocabulary ($V$) typically ranges from 30,000 to over 250,000 tokens depending on the model.
+3. **Token ID:** The **token ID** is simply the numerical index of a token within this vocabulary array. 
+
+### Why Token IDs are Necessary
+Neural networks—specifically architectures like the Transformer—cannot perform mathematical computations directly on raw strings of text. They require numerical inputs. Token IDs act as the bridge between human-readable text and machine-readable numbers.
+
+### Example Workflow
+Consider the sentence *""Generative AI is powerful""*:
+1. **Tokenization:** The text is split into subwords: `[""Generative"", "" AI"", "" is"", "" powerful""]`.
+2. **Token IDs:** The tokenizer converts these into their corresponding integer IDs based on its vocabulary table, resulting in a sequence of numbers such as: 
+   `[3942, 912, 374, 5821]`
+3. **Embedding Lookup:** These integer token IDs are then used to look up continuous vector representations (**embeddings**) in the model's embedding layer, which the neural network actually processes.",75.0
+Zero-shot,Q025,What is the difference between a token ID and an embedding?,"A token ID is an integer identifier, while an embedding is a learned numerical vector representation associated with that token.","* **Token ID:** A discrete integer index that represents a specific word or sub-word in a model's vocabulary (e.g., the ID `101` might represent the word ""hello"").
+* **Embedding:** A dense, continuous vector of floating-point numbers that captures the semantic meaning and context of that token in a high-dimensional space. 
+
+In short, a **token ID** is a categorical label (an address), while an **embedding** is a rich numerical representation of meaning.",75.0
+Few-shot,Q025,What is the difference between a token ID and an embedding?,"A token ID is an integer identifier, while an embedding is a learned numerical vector representation associated with that token.","Answer: A token ID is a unique integer representing a word or subword in a vocabulary, while an embedding is a dense vector of continuous numbers that captures the semantic meaning of that token.",75.0
+Role prompting,Q025,What is the difference between a token ID and an embedding?,"A token ID is an integer identifier, while an embedding is a learned numerical vector representation associated with that token.","In the context of Large Language Models (LLMs) and Natural Language Processing (NLP), the fundamental difference lies in their representation: **a token ID is a discrete, symbolic index**, whereas **an embedding is a continuous, dense vector** that captures semantic meaning.
+
+Here is a breakdown of each and how they differ:
+
+### 1. Token ID (Identifier)
+* **Definition:** A token ID is a unique integer assigned to a specific token (a word, part of a word, or punctuation) in a model's **vocabulary**. 
+* **Mechanism:** Before text is processed by an LLM, a **tokenizer** breaks the raw text into subwords and maps each subword to an integer ID based on a fixed lookup table (vocabulary). For example, in the sentence ""Hello world"", ""Hello"" might be tokenized to ID `15496` and ""world"" to `2088`.
+* **Nature:** It is a categorical, scalar value. Token IDs alone have no mathematical relationship to one another—ID `2088` is not ""greater than"" or ""closer"" in meaning to ID `15496` simply because its integer value is higher.
+
+### 2. Embedding
+* **Definition:** An embedding is a high-dimensional, continuous vector of floating-point numbers that represents a token's semantic meaning. 
+* **Mechanism:** Once the model receives a token ID, it uses that ID to look up a corresponding vector in an **embedding layer** (a trainable lookup table). For modern LLMs, these vectors typically have dimensions ranging from 768 to 12,800 or more.
+* **Nature:** It places tokens into a continuous geometric space (latent space). Words with similar meanings or contexts (e.g., ""king"" and ""queen"") are mapped to vectors that are close to each other mathematically (measured by cosine similarity or dot product). These vectors are continuously updated during model training.
+
+---
+
+### Summary of Key Differences
+
+| Feature | Token ID | Embedding |
+| :--- | :--- | :--- |
+| **Data Type** | Discrete integer (scalar) | Continuous floating-point numbers (vector) |
+| **Purpose** | Acts as an index or address in the vocabulary | Captures semantic relationships and features |
+| **Dimension** | 1D (a single number) | Multi-D (e.g., 4096 numbers) |
+| **Semantic Meaning** | None (arbitrary index) | High (similar meanings = similar vectors) |
+| **Role in Pipeline** | Output of Tokenization / Input to Embedding Layer | Input to the Transformer Neural Network layers |",100.0
+Zero-shot,Q026,What is positional encoding?,Positional encoding provides information about the position or order of tokens in a sequence.,"**Positional encoding** is a technique used in transformer models to give the network information about the relative or absolute position of tokens in a sequence. Because transformers process all tokens simultaneously (rather than sequentially like RNNs), positional encodings are added to the input embeddings to preserve the order and context of the words.",100.0
+Few-shot,Q026,What is positional encoding?,Positional encoding provides information about the position or order of tokens in a sequence.,Answer: Positional encoding is a technique used in transformer models to inject information about the relative or absolute position of tokens in a sequence.,75.0
+Role prompting,Q026,What is positional encoding?,Positional encoding provides information about the position or order of tokens in a sequence.,"### What is Positional Encoding?
+
+**Positional encoding** is a technique used in Transformer-based architectures (such as BERT, GPT, and T5) to inject information about the relative or absolute position of tokens in a sequence. 
+
+---
+
+### The Problem It Solves
+
+Unlike Recurrent Neural Networks (RNNs) that process text sequentially (word by word), the **Transformer architecture processes all tokens in a sequence simultaneously** (in parallel) via self-attention mechanisms. 
+
+While this parallelism drastically speeds up training, it strips the model of sequence order. To a pure Transformer, the sentences *""The dog bit the man""* and *""The man bit the dog""* are mathematically identical. Positional encoding solves this by explicitly adding position-dependent signals to the input token embeddings.
+
+---
+
+### How It Works
+
+1. **Token Embeddings:** First, input words are converted into dense vectors that capture semantic meaning (e.g., ""king"" is close to ""queen"").
+2. **Positional Vectors:** A positional encoding vector of the same dimension is generated for every position in the sequence.
+3. **Addition:** The positional encoding vector is **element-wise added** to the token embedding vector. The combined vector is then fed into the model.
+
+$$\text{Input Vector} = \text{Token Embedding} + \text{Positional Encoding}$$
+
+---
+
+### Types of Positional Encoding
+
+#### 1. Sinusoidal Positional Encoding (Absolute)
+Introduced in the seminal Transformer paper (*""Attention Is All You Need""* by Vaswani et al.), this method uses sine and cosine functions of varying frequencies:
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)$$
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)$$
+
+*Where $pos$ is the position and $i$ is the dimension.*
+* **Why it works:** The use of different frequencies allows the model to easily learn to attend to relative positions, as for any fixed offset $k$, $PE(pos+k)$ can be represented as a linear function of $PE(pos)$. It can also extrapolate to sequence lengths longer than those seen during training.
+
+#### 2. Learned Positional Embeddings (Absolute)
+Used in models like BERT. Instead of a fixed mathematical formula, positional vectors are treated as parameters (weights) initialized randomly and **learned via backpropagation** during training. 
+* *Limitation:* The maximum sequence length is fixed; the model cannot handle sequences longer than the maximum length it was trained on.
+
+#### 3. Rotary Position Embedding (RoPE) (Relative)
+Popular in modern Large Language Models (e.g., LLaMA, Mistral, GPT-NeoX). RoPE encodes positional information by **rotating** the representation in the complex plane (or multi-dimensional vector spaces) before computing the dot-product attention.
+* **Advantage:** It naturally incorporates *relative* distance between tokens and generalizes exceptionally well to longer contexts during inference.
+
+---
+
+### Summary of Key Technical Terms
+* **Token Embedding:** A vector representation of a word's semantic meaning.
+* **Self-Attention:** A mechanism allowing the model to weigh the significance of different tokens relative to each other, regardless of their distance.
+* **Extrapolation:** The ability of a model to perform accurately on sequence lengths longer than those encountered during the training phase.",100.0
+Zero-shot,Q027,Why does a Transformer need positional information?,Positional information helps a Transformer distinguish token order because the same words in different orders can have different meanings.,"A Transformer processes all tokens in a sequence simultaneously (in parallel), unlike recurrent neural networks that process them sequentially. Because of this, it has no inherent sense of word order. Positional information (such as positional encodings) is added to the input embeddings so the model knows the position of each word in the sentence, which is crucial for understanding context and grammar.",25.0
+Few-shot,Q027,Why does a Transformer need positional information?,Positional information helps a Transformer distinguish token order because the same words in different orders can have different meanings.,"Answer: A Transformer needs positional information because its attention mechanism processes all tokens in a sequence simultaneously, meaning it has no inherent awareness of word order.",25.0
+Role prompting,Q027,Why does a Transformer need positional information?,Positional information helps a Transformer distinguish token order because the same words in different orders can have different meanings.,"**Short Answer:**
+A Transformer needs positional information because its core building block—the **self-attention mechanism**—is permutation-invariant. Unlike Recurrent Neural Networks (RNNs) that process text sequentially, Transformers process all tokens in a sequence simultaneously. Without explicit positional data, the model perceives a sentence merely as an unordered ""bag of words,"" making it blind to word order and syntax.
+
+---
+
+### Technical Explanation
+
+1. **Permutation Invariance of Self-Attention:**
+   The self-attention mechanism calculates relationships between all pairs of tokens in a sequence using matrix multiplications (Queries, Keys, and Values). Mathematically, if you shuffle the input vectors to a Transformer, the output vectors will be shuffled in the exact same way, but their internal representations will remain unchanged. 
+   * *Example:* ""Cat eats fish"" and ""Fish eats cat"" would yield the same semantic representations to raw self-attention, despite having opposite meanings.
+
+2. **Lack of Recurrence:**
+   Traditional architectures like RNNs and LSTMs process text one token at a time in a temporal loop. This inherent sequential processing naturally bakes order into the model. Transformers discard recurrence entirely in favor of massive parallelism, trading away implicit temporal order for computational speed.
+
+---
+
+### How Positional Information is Injected
+
+To solve this, Transformers inject **Positional Encodings** (or Positional Embeddings) directly into the input token embeddings before feeding them into the first layer. 
+
+* **Positional Encodings (e.g., in the original ""Attention Is All You Need"" paper):** Uses fixed, deterministic sine and cosine functions of varying frequencies. This allows the model to easily extrapolate to sequence lengths longer than those seen during training and to learn relative positions.
+* **Learned Positional Embeddings (e.g., in BERT, GPT):** Treats positions as trainable parameters (vectors) just like token embeddings, allowing the model to *learn* the optimal representation for positions during training.
+* **Relative Positional Encodings (e.g., T5, RoPE):** Instead of adding absolute positions to the inputs, these methods modify the attention score calculation itself to focus on the *distance* or *relative relationship* between tokens.
+
+By combining token semantics with positional information, the Transformer retains the ability to understand syntax, grammar, and word order while maintaining full parallel processing capabilities.",50.0
+Zero-shot,Q028,What are sinusoidal positional encodings?,Sinusoidal positional encodings use sine and cosine functions at different frequencies to represent token positions.,"**Sinusoidal positional encodings** are fixed mathematical functions (using sine and cosine waves of varying frequencies) added to input embeddings in Transformer models. Because Transformers process all tokens simultaneously and are otherwise ""blind"" to word order, these encodings provide the model with a way to understand the relative or absolute positions of tokens in a sequence.",100.0
+Few-shot,Q028,What are sinusoidal positional encodings?,Sinusoidal positional encodings use sine and cosine functions at different frequencies to represent token positions.,"Question: What are sinusoidal positional encodings?
+Answer: Sinusoidal positional encodings are mathematical representations added to input embeddings to give a model information about the relative or absolute position of tokens in a sequence.",0.0
+Role prompting,Q028,What are sinusoidal positional encodings?,Sinusoidal positional encodings use sine and cosine functions at different frequencies to represent token positions.,"### What are Sinusoidal Positional Encodings?
+
+Sinusoidal positional encodings are a technique used in Transformer-based architectures (like the original ""Attention is All You Need"" model) to inject information about the relative or absolute position of tokens in a sequence. 
+
+### Why are they needed?
+
+Standard **Self-Attention** mechanisms operate as *permutation-invariant* sets. This means that if you shuffle the input tokens of a sentence, the attention mechanism computes the exact same representations, lacking any intrinsic notion of word order. Because Transformers process all tokens simultaneously (unlike Recurrent Neural Networks that process sequentially), positional information must be explicitly added to the input embeddings so the model knows where each word is located.
+
+---
+
+### How they work mathematically
+
+Sinusoidal positional encodings generate a static vector for each token based on its absolute position in the sequence and the dimension index of the embedding. 
+
+For a given position $pos$ (the index of the token in the sequence) and a dimension index $i$ within the embedding vector of dimension $d_{\text{model}}$, the positional encoding $PE$ is defined as:
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{\frac{2i}{d_{\text{model}}}}}\right)$$
+
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{\frac{2i}{d_{\text{model}}}}}\right)$$
+
+* **$\sin$ and $\cos$ functions:** Alternating sine and cosine functions are used across different frequencies. Lower embedding dimensions change rapidly (high frequency), while higher dimensions change slowly (low frequency). This creates a unique ""fingerprint"" for every position.
+* **$10000$:** A scaling factor that determines the wavelengths of the sinusoidal functions, ensuring the encodings span a wide range of frequencies to capture both local and global positional relationships.
+
+---
+
+### Key Technical Properties
+
+1. **Deterministic and Non-Learned:** Unlike token embeddings, positional encodings are fixed mathematical functions and do not need to be learned during training.
+2. **Extrapolation to Longer Sequences:** Because they rely on trigonometric identities, the model can theoretically extrapolate to sequence lengths longer than those seen during training. (For any offset $k$, $PE(pos + k)$ can be represented as a linear function of $PE(pos)$).
+3. **Additive Integration:** The positional encoding vector has the same dimension ($d_{\text{model}}$) as the input token embedding, allowing them to be combined via simple element-wise addition:
+   $$\text{Input Representation} = \text{Token Embedding} + \text{Positional Encoding}$$",75.0
+Zero-shot,Q029,What are Rotary Positional Embeddings?,"Rotary Positional Embeddings, or RoPE, incorporate positional information by rotating token representations in the attention mechanism.","**Rotary Positional Embedding (RoPE)** is a method for incorporating position information into Transformers. 
+
+Unlike traditional methods that *add* absolute position vectors to token embeddings, RoPE applies a **rotation matrix** to the query and key vectors in the self-attention mechanism. 
+
+**Key advantage:** Because the dot product of two rotated vectors depends only on their relative distance, RoPE naturally encodes **relative positional information** and allows models to generalize to sequence lengths longer than those seen during training.",75.0
+Few-shot,Q029,What are Rotary Positional Embeddings?,"Rotary Positional Embeddings, or RoPE, incorporate positional information by rotating token representations in the attention mechanism.",Answer: Rotary Positional Embeddings are a method used to encode positional information in transformer models by rotating the representations in the complex plane.,50.0
+Role prompting,Q029,What are Rotary Positional Embeddings?,"Rotary Positional Embeddings, or RoPE, incorporate positional information by rotating token representations in the attention mechanism.","**Rotary Position Embedding (RoPE)** is a technique used in Transformer-based Large Language Models (LLMs) to inject information about the relative positions of tokens in a sequence. 
+
+Unlike older methods that *add* positional vectors to token representations, RoPE *multiplies* the representations by a rotation matrix, seamlessly integrating relative position into the self-attention mechanism.
+
+---
+
+### How RoPE Works (Technical Breakdown)
+
+Standard Transformers require positional information because the core self-attention mechanism is permutation-invariant (it treats a sentence as a ""bag of words"" without order). RoPE solves this with the following mechanism:
+
+1. **Complex/Geometric Representation:** For a given token's query ($q$) or key ($k$) vector in the attention mechanism, RoPE pairs up the dimensions of the vector. 
+2. **Rotation:** It multiplies each pair by a 2D rotation matrix whose angle is determined by the token's absolute position ($m$) in the sequence and a predefined frequency ($\theta$).
+3. **Relative Distance Preservation:** The crucial mathematical property of RoPE is that the inner product (dot product) of a rotated query ($q_m$) and a rotated key ($k_n$) depends **only on the relative distance** ($m - n$) between them, rather than their absolute positions ($m$ and $n$).
+
+#### The Formula (Simplified)
+For a 2D vector $\mathbf{x} = (x_1, x_2)^T$ at position $m$, the operation is expressed as:
+$$\text{RoPE}(\mathbf{x}, m) = \begin{pmatrix} \cos m\theta & -\sin m\theta \\ \sin m\theta & \cos m\theta \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$$
+In actual implementations, this is efficiently computed using complex numbers or element-wise multiplications with sine and cosine terms, avoiding explicit dense matrix multiplications.
+
+---
+
+### Key Technical Terms Explained
+
+* **Absolute Positional Embeddings:** Vectors added directly to token embeddings that represent a token's absolute index in the sequence (e.g., ""token 5 is the word 'cat'""). Examples include learned embeddings (BERT) or fixed sinusoidal embeddings (Original Transformer).
+* **Relative Positional Embeddings:** Embeddings that encode the distance between two tokens (e.g., ""token A is 3 words before token B"") rather than where they sit in the absolute sequence.
+* **Self-Attention Mechanism:** The core building block of Transformers that calculates relationships between all tokens in a sequence simultaneously using Query ($Q$), Key ($K$), and Value ($V$) matrices.
+* **Extrapolation:** The ability of a model to generalize to sequence lengths *longer* than those it was trained on. 
+
+---
+
+### Why RoPE is Preferred in Modern LLMs
+
+1. **Superior Length Extrapolation:** Because RoPE naturally decays the attention score as the relative distance between tokens increases, models using RoPE (like LLaMA, Mistral, and PaLM) generalize much better to longer context windows than models with absolute embeddings.
+2. **Compatibility with Linear Attention:** RoPE integrates cleanly with flash-attention and other optimized attention kernels because it operates directly on the $Q$ and $K$ vectors prior to the attention matrix calculation.
+3. **No Added Parameters:** RoPE is a deterministic mathematical transformation; it introduces zero learnable parameters, saving memory and compute during training.",75.0
+Zero-shot,Q030,What is the role of the Transformer in an autoregressive language model?,The Transformer processes token representations using attention and neural network layers to produce information used for next-token prediction.,"In an autoregressive language model, the Transformer (specifically its **decoder** component) uses **self-attention mechanisms** to process previous tokens in a sequence and predict the next token one at a time. It captures complex contextual relationships and dependencies across the text while using causal masking to prevent the model from ""looking ahead"" at future tokens.",75.0
+Few-shot,Q030,What is the role of the Transformer in an autoregressive language model?,The Transformer processes token representations using attention and neural network layers to produce information used for next-token prediction.,Answer: The role of the Transformer in an autoregressive language model is to use self-attention mechanisms to process text contextually and predict the next token in a sequence.,75.0
+Role prompting,Q030,What is the role of the Transformer in an autoregressive language model?,The Transformer processes token representations using attention and neural network layers to produce information used for next-token prediction.,"In an autoregressive language model, the **Transformer** serves as the foundational neural network architecture that processes input text and predicts the probability distribution of the next token based on all preceding tokens. 
+
+Its primary role is to capture complex, long-range contextual relationships and semantic dependencies in sequential data efficiently.
+
+Here is a breakdown of how the Transformer fulfills this role, along with key technical mechanisms:
+
+### 1. The Autoregressive Mechanism
+Autoregression means the model generates text sequentially—one token at a time—where each newly generated token is fed back into the model as part of the input for generating the subsequent token. The Transformer processes the entire historical context up to the current step to output the next-token probabilities.
+
+### 2. Key Architectural Components
+Most modern autoregressive LLMs (such as GPT-4 or LLaMA) utilize the **Decoder-only** variant of the Transformer architecture. Its core components function as follows:
+
+*   **Masked Self-Attention (Causal Attention):** 
+    *   *Technical Term:* **Self-attention** is a mechanism that allows the model to weigh the importance of different words in a sequence relative to each other, regardless of their positional distance. 
+    *   *Masking:* In autoregressive models, **Causal Masking** is applied to the attention matrix to prevent the model from ""looking into the future"" (i.e., attending to tokens that appear after the current prediction target). This preserves the autoregressive property during training and inference.
+*   **Positional Encodings / Embeddings:**
+    *   Because the Transformer processes all tokens in a sequence simultaneously (unlike recurrent neural networks like LSTMs), it has no inherent notion of word order. **Positional encodings** (or rotary embeddings) are injected into the input tokens to explicitly provide the model with information about the relative or absolute position of each word in the sequence.
+*   **Feed-Forward Networks (FFN):**
+    *   After the attention layers aggregate contextual information, position-wise feed-forward networks apply non-linear transformations to project these representations into higher-dimensional spaces, allowing the model to learn complex patterns.
+*   **Layer Normalization and Residual Connections:**
+    *   These are stabilization techniques applied throughout the Transformer blocks. **Residual connections** (skip connections) add the input of a layer directly to its output, mitigating the vanishing gradient problem, while **Layer Normalization** stabilizes the learning dynamics of deep networks.
+
+### Summary
+In short, the Transformer acts as the engine that transforms a discrete history of text into dense, context-aware vector representations. By combining parallel processing with causal attention, it enables autoregressive models to generate coherent, contextually relevant, and grammatically correct text at scale.",100.0
